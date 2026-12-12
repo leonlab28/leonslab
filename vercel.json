@@ -8,6 +8,31 @@
     }
   },
   "rewrites": [
-    { "source": "/api/design", "destination": "/api/design/handler" }
+    {
+      "source": "/api/design",
+      "destination": "/api/design/handler"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/cartoons",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/cartoons/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/cartoons",
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/en/cartoons/",
+      "destination": "/en/",
+      "permanent": false
+    }
   ]
 }

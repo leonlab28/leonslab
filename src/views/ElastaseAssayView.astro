@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, localizedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -16,7 +16,7 @@ const errorGeneric = t('elastase.error.generic');
 ---
 <BaseLayout title={title} description={subtitle}>
   <section class="elastase-page max-w-3xl mx-auto px-6 pt-20 md:pt-28 pb-32">
-    <p class="eyebrow">Tools</p>
+    <nav class="tool-crumb" aria-label="Breadcrumb"><a href={localizedPath(lang, '/lab-tools/')}>Lab Tools</a><span aria-hidden="true">/</span><span>Elastase Assay</span></nav>
     <h1 class="display text-[clamp(2rem,4.5vw,3.25rem)] mt-4 mb-4 text-[color:var(--color-concrete-900)]">
       {title}
     </h1>

@@ -1,0 +1,176 @@
+---
+/**
+ * Landing-page teaser for the PDF Handler. The illustration is the one
+ * orchestrated motion moment on the page: when it scrolls into view, the
+ * middle sheet lifts and swaps place, then a signature draws itself.
+ */
+import { getLangFromUrl, useTranslations, localizedPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+<section class="teaser">
+  <div class="max-w-7xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-12 gap-12 items-center">
+    <div class="md:col-span-6 lg:col-span-5" data-reveal>
+      <p class="teaser-label">{t('landing.new.label')}</p>
+      <h2 class="display teaser-title">PDF Handler</h2>
+      <p class="teaser-body">{t('landing.new.body')}</p>
+      <ul class="teaser-points">
+        <li>{t('landing.new.p1')}</li>
+        <li>{t('landing.new.p2')}</li>
+        <li>{t('landing.new.p3')}</li>
+      </ul>
+      <a href={localizedPath(lang, '/pdf-handler/')} class="teaser-cta">{t('landing.new.cta')}</a>
+    </div>
+
+    <div class="md:col-span-6 lg:col-span-6 lg:col-start-7" aria-hidden="true">
+      <div class="sheets" data-reveal data-reveal-delay="1">
+        <div class="sheet sheet-a"><i></i><i></i><i></i><i></i></div>
+        <div class="sheet sheet-c"><i></i><i></i><i></i></div>
+        <div class="sheet sheet-b">
+          <i></i><i></i><i></i><i></i><i></i>
+          <svg class="sig" viewBox="0 0 220 70" fill="none">
+            <path
+              d="M8 52c10-4 18-30 28-30 12 0 2 32 14 32 9 0 14-22 23-22 7 0 6 14 14 14 8 0 12-26 22-26 9 0 4 30 13 30 7 0 11-12 17-12 5 0 5 8 11 8 8 0 16-6 24-10"
+              stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"
+            />
+            <path d="M12 62h196" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .teaser {
+    background: color-mix(in srgb, var(--color-park-green) 7%, var(--color-concrete-50));
+    border-block: 1px solid color-mix(in srgb, var(--color-park-green) 18%, transparent);
+  }
+  .teaser-label {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--color-park-yellow);
+    color: var(--color-concrete-900);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .teaser-title {
+    margin-top: 1.1rem;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-stretch: 85%;
+    color: var(--color-concrete-900);
+  }
+  .teaser-body {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    font-size: 1.075rem;
+    line-height: 1.6;
+    color: var(--color-concrete-700);
+  }
+  .teaser-points {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .teaser-points li {
+    position: relative;
+    padding-left: 1.6rem;
+    color: var(--color-concrete-800);
+  }
+  /* Small petri-dish bullet: ring with one colony */
+  .teaser-points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-park-green);
+    background: radial-gradient(circle at 38% 40%, var(--color-park-green) 0 22%, transparent 24%);
+  }
+  .teaser-cta {
+    display: inline-flex;
+    margin-top: 2rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    background: var(--color-concrete-900);
+    color: var(--color-concrete-50);
+    font-weight: 500;
+    transition: background 200ms ease, transform 200ms ease;
+  }
+  .teaser-cta:hover { background: var(--color-park-green); transform: translateY(-1px); }
+  .teaser-cta:focus-visible { outline: 2px solid var(--color-park-green); outline-offset: 3px; }
+
+  /* Illustration */
+  .sheets {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  .sheet {
+    position: absolute;
+    width: 44%;
+    aspect-ratio: 1 / 1.414;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--color-concrete-200), 0 18px 36px -22px rgba(13, 12, 11, 0.45);
+    padding: 9% 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 7%;
+  }
+  .sheet i {
+    display: block;
+    height: 3.5%;
+    min-height: 4px;
+    border-radius: 2px;
+    background: var(--color-concrete-200);
+  }
+  .sheet i:nth-child(2n) { width: 78%; }
+  .sheet i:nth-child(3n) { width: 62%; }
+  .sheet-a { left: 2%; top: 10%; transform: rotate(-4deg); }
+  .sheet-c { right: 2%; top: 4%; transform: rotate(3deg); }
+  .sheet-b {
+    left: 28%;
+    top: 16%;
+    z-index: 2;
+    transform: rotate(0deg);
+  }
+  .sheet-b i:first-child { background: color-mix(in srgb, var(--color-park-green) 55%, white); width: 50%; }
+  .sig {
+    margin-top: auto;
+    width: 100%;
+    color: #14213d;
+  }
+  .sig path:first-child {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  /* The one motion moment: runs once when the block is revealed */
+  :global(.js) .sheets.is-revealed .sheet-b {
+    animation: lift 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both;
+  }
+  :global(.js) .sheets.is-revealed .sig path:first-child {
+    animation: draw 1400ms cubic-bezier(0.5, 0, 0.3, 1) 1200ms forwards;
+  }
+  :global(html:not(.js)) .sig path:first-child { stroke-dashoffset: 0; }
+  @keyframes lift {
+    0%   { transform: translate(-48%, 4%) rotate(-4deg); }
+    45%  { transform: translate(-20%, -10%) rotate(-7deg); box-shadow: 0 0 0 1px var(--color-concrete-200), 0 36px 60px -26px rgba(13, 12, 11, 0.5); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .sheets.is-revealed .sheet-b,
+    :global(.js) .sheets.is-revealed .sig path:first-child { animation: none; }
+    .sig path:first-child { stroke-dashoffset: 0; }
+  }
+</style>

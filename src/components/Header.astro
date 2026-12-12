@@ -1,22 +1,21 @@
 ---
 import { getLangFromUrl, useTranslations, getOppositeLangPath, localizedPath } from '../i18n/utils';
+import { labTools } from '../data/lab-tools';
 import PetriMarker from './PetriMarker.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const altLangHref = getOppositeLangPath(Astro.url);
 
+const tools = labTools.map((tool) => ({ ...tool, href: localizedPath(lang, tool.path) }));
+const labToolsHref = localizedPath(lang, '/lab-tools/');
+
 const navItems = [
-  { href: localizedPath(lang, '/cartoons/'), label: t('nav.cartoons') },
   { href: localizedPath(lang, '/stickers/'), label: t('nav.stickers') },
-  { href: localizedPath(lang, '/primer-design/'), label: t('nav.primerDesign') },
-  { href: localizedPath(lang, '/lab-solutions/'), label: t('nav.labSolutions') },
-  { href: localizedPath(lang, '/plate-configurator/'), label: t('nav.plateConfigurator') },
-  { href: localizedPath(lang, '/grid-tool/'), label: t('nav.gridTool') },
-  { href: localizedPath(lang, '/elastase-assay/'), label: t('nav.elastaseAssay') },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') + '/';
+const toolsActive = currentPath.startsWith(labToolsHref) || tools.some((tool) => currentPath.startsWith(tool.href));
 ---
 <header class="site-header fixed top-0 inset-x-0 z-50">
   <nav class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
@@ -25,6 +24,35 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') + '/';
     </a>
 
     <ul class="hidden md:flex items-center gap-7 text-[13px]">
+      <li class="hdr-tools" data-tools>
+        <button
+          type="button"
+          class:list={["hdr-link hdr-tools-btn group inline-flex items-center gap-1.5 transition-colors", toolsActive && 'is-active']}
+          aria-expanded="false"
+          aria-controls="hdr-tools-panel"
+          data-tools-btn
+        >
+          <PetriMarker size={14} />
+          <span>{t('nav.labTools')}</span>
+          <svg class="hdr-caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 3.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="hdr-tools-panel" id="hdr-tools-panel" data-tools-panel>
+          <ul class="hdr-tools-list">
+            {tools.map((tool) => (
+              <li>
+                <a href={tool.href} class:list={["hdr-tool", currentPath.startsWith(tool.href) && 'is-current']}>
+                  <span class="hdr-tool-name">
+                    {tool.name}
+                    {tool.isNew && <span class="hdr-new">{t('labTools.new')}</span>}
+                  </span>
+                  <span class="hdr-tool-desc">{tool.desc[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={labToolsHref} class="hdr-tools-all">{t('labTools.all')}</a>
+        </div>
+      </li>
       {navItems.map(item => {
         const isActive = currentPath.startsWith(item.href);
         return (
@@ -69,6 +97,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') + '/';
 
   <div data-mobile-menu class="hdr-mobile-menu md:hidden">
     <div class="hdr-mobile-menu-inner">
+      <p class="hdr-mobile-group">
+        <a href={labToolsHref}>{t('nav.labTools')}</a>
+      </p>
+      <ul class="hdr-mobile-sub">
+        {tools.map((tool) => (
+          <li>
+            <a href={tool.href} class="hdr-mobile-sublink">
+              {tool.name}
+              {tool.isNew && <span class="hdr-new">{t('labTools.new')}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
       <ul>
         {navItems.map(item => (
           <li>
@@ -121,6 +162,41 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') + '/';
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && header.classList.contains('is-menu-open')) {
         toggle.click();
+      }
+    });
+  }
+
+  // Lab Tools dropdown: opens on click (and on hover for fine pointers),
+  // closes on Escape, outside click or when focus leaves it.
+  const tools = document.querySelector('[data-tools]') as HTMLElement | null;
+  const toolsBtn = document.querySelector('[data-tools-btn]') as HTMLButtonElement | null;
+  if (tools && toolsBtn) {
+    let hoverTimer: number | undefined;
+    const setOpen = (open: boolean) => {
+      tools.classList.toggle('is-open', open);
+      toolsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toolsBtn.addEventListener('click', () => setOpen(!tools.classList.contains('is-open')));
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    tools.addEventListener('pointerenter', () => {
+      if (!finePointer.matches) return;
+      window.clearTimeout(hoverTimer);
+      setOpen(true);
+    });
+    tools.addEventListener('pointerleave', () => {
+      if (!finePointer.matches) return;
+      hoverTimer = window.setTimeout(() => setOpen(false), 160);
+    });
+    tools.addEventListener('focusout', (e) => {
+      if (!tools.contains(e.relatedTarget as Node | null)) setOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!tools.contains(e.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && tools.classList.contains('is-open')) {
+        setOpen(false);
+        toolsBtn.focus();
       }
     });
   }
@@ -219,6 +295,110 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') + '/';
   }
   .hdr-mobile-link:hover {
     color: var(--color-park-green);
+  }
+
+  /* Lab Tools dropdown */
+  .hdr-tools { position: relative; }
+  .hdr-tools-btn { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+  .hdr-caret { transition: transform 200ms ease; opacity: 0.7; }
+  .hdr-tools.is-open .hdr-caret { transform: rotate(180deg); }
+  .hdr-tools-panel {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    left: -1.25rem;
+    width: 26rem;
+    padding: 0.5rem;
+    border-radius: 12px;
+    background: var(--color-concrete-50);
+    box-shadow: 0 0 0 1px var(--color-concrete-200), 0 24px 48px -24px rgba(13, 12, 11, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+  }
+  /* Invisible bridge so the pointer can travel from the button to the panel. */
+  .hdr-tools-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -0.9rem; height: 0.9rem; }
+  .hdr-tools.is-open .hdr-tools-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .hdr-tools-list { list-style: none; margin: 0; padding: 0; }
+  .hdr-tool {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    color: var(--color-concrete-900);
+    text-shadow: none;
+  }
+  .hdr-tool:hover, .hdr-tool:focus-visible { background: white; }
+  .hdr-tool:focus-visible { outline: 2px solid var(--color-park-green); outline-offset: -2px; }
+  .hdr-tool.is-current .hdr-tool-name { color: var(--color-park-green); }
+  .hdr-tool-name {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .hdr-tool-desc { font-size: 0.78rem; line-height: 1.4; color: var(--color-concrete-500); }
+  .hdr-new {
+    display: inline-block;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: var(--color-park-yellow);
+    color: var(--color-concrete-900);
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-shadow: none;
+  }
+  .hdr-tools-all {
+    display: block;
+    margin-top: 0.25rem;
+    padding: 0.6rem 0.75rem 0.35rem;
+    border-top: 1px solid var(--color-concrete-200);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-park-green);
+    text-shadow: none;
+  }
+  .hdr-tools-all:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .hdr-mobile-group {
+    margin: 0;
+    padding: 1rem 1.5rem 0.2rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-concrete-900);
+  }
+  .hdr-mobile-menu-inner ul.hdr-mobile-sub {
+    padding-top: 0.25rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1rem;
+    margin-left: 1.55rem;
+    border-left: 1px solid var(--color-concrete-200);
+  }
+  .hdr-mobile-sublink {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.95rem;
+    color: var(--color-concrete-700);
+  }
+  .hdr-mobile-sublink:hover { color: var(--color-park-green); }
+
+  /* Scoped display rules above beat Tailwind's layered md:hidden, so hide
+     the mobile toggle and drawer explicitly on wider screens. */
+  @media (min-width: 768px) {
+    .hdr-menu-btn, .hdr-mobile-menu { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hdr-tools-panel, .hdr-caret { transition: none; }
   }
 
   /* On-hero state: transparent, light text — applied by Hero script when scrollY < ~80
