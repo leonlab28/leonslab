@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolIndex from '../components/ToolIndex.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+<BaseLayout title={t('labTools.title')} description={t('labTools.lead')}>
+  <section class="max-w-7xl mx-auto px-6 pt-20 md:pt-28 pb-24">
+    <h1 class="display text-[clamp(2.5rem,6vw,4.75rem)] text-[color:var(--color-concrete-900)]">{t('labTools.title')}</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[color:var(--color-concrete-700)]">{t('labTools.lead')}</p>
+    <div class="mt-14">
+      <ToolIndex />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+/**
+ * Index of all lab tools as a list of full-width rows: name, what it does,
+ * and what goes in / comes out. Used on the landing page and /lab-tools/.
+ */
+import { labTools } from '../data/lab-tools';
+import { getLangFromUrl, useTranslations, localizedPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+<ul class="tool-index">
+  {labTools.map((tool) => (
+    <li>
+      <a href={localizedPath(lang, tool.path)} class="tool-row">
+        <span class="tool-row-name">
+          {tool.name}
+          {tool.isNew && <span class="tool-row-new">{t('labTools.new')}</span>}
+        </span>
+        <span class="tool-row-desc">{tool.desc[lang]}</span>
+        <span class="tool-row-io">{tool.io[lang]}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tool-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-concrete-300);
+  }
+  .tool-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 1.4rem 0.25rem;
+    border-bottom: 1px solid var(--color-concrete-300);
+    color: var(--color-concrete-800);
+    transition: background 180ms ease, padding 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (min-width: 768px) {
+    .tool-row {
+      grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+      align-items: baseline;
+      gap: 2rem;
+    }
+  }
+  .tool-row:hover, .tool-row:focus-visible {
+    background: color-mix(in srgb, white 70%, transparent);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .tool-row:focus-visible { outline: 2px solid var(--color-park-green); outline-offset: -2px; }
+  .tool-row-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 650;
+    font-stretch: 90%;
+    letter-spacing: -0.02em;
+    color: var(--color-concrete-900);
+  }
+  .tool-row:hover .tool-row-name { color: var(--color-park-green); }
+  .tool-row-new {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-park-yellow);
+    color: var(--color-concrete-900);
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .tool-row-desc { font-size: 0.98rem; line-height: 1.5; color: var(--color-concrete-600); }
+  .tool-row-io {
+    font-size: 0.85rem;
+    color: var(--color-concrete-500);
+  }
+  @media (min-width: 768px) {
+    .tool-row-io { text-align: right; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-row { transition: none; }
+  }
+</style>

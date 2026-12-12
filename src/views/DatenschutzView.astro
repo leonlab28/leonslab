@@ -4,7 +4,7 @@ import { getLangFromUrl } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const isDe = lang === 'de';
-const lastUpdated = '2026-05-03';
+const lastUpdated = '2026-12-12';
 ---
 <BaseLayout title={isDe ? 'Datenschutzerklärung' : 'Privacy Policy'}>
   <article class="legal-page max-w-3xl mx-auto px-6 pt-20 md:pt-28 pb-32">
@@ -57,7 +57,15 @@ const lastUpdated = '2026-05-03';
             Diese Website enthält Links zu externen Diensten, insbesondere zu LinkedIn. Mit dem Klick auf einen solchen Link verlassen Sie diese Seite. Auf die Datenverarbeitung der jeweiligen Anbieter habe ich keinen Einfluss. Bitte informieren Sie sich in den Datenschutzerklärungen der entsprechenden Anbieter über deren Datenverarbeitung.
           </p>
 
-          <h2>5. Ihre Rechte</h2>
+          <h2>5. PDF Handler</h2>
+          <p>
+            Der PDF Handler verarbeitet Ihre PDF-Dateien ausschließlich lokal in Ihrem Browser. Dateien, Seiten und Unterschriften werden nicht an den Server oder an Dritte übertragen; die Seite ist technisch so eingeschränkt (Content-Security-Policy), dass sie keine Verbindungen zu fremden Servern aufbauen kann.
+          </p>
+          <p>
+            Unterschriften werden nur dann gespeichert, wenn Sie selbst einen Ordner auf Ihrem Gerät auswählen. Sie liegen dann als PNG-Dateien in diesem Ordner. Die Website speichert weder die Unterschriften noch den Ordnerzugriff im Browser (kein Local Storage, keine IndexedDB, keine Cookies); nach dem Schließen oder Neuladen der Seite ist beides aus dem Arbeitsspeicher entfernt.
+          </p>
+
+          <h2>6. Ihre Rechte</h2>
           <p>
             Sie haben jederzeit das Recht auf:
           </p>
@@ -73,12 +81,12 @@ const lastUpdated = '2026-05-03';
             Wenden Sie sich für die Ausübung Ihrer Rechte bitte an die oben genannte Kontaktadresse.
           </p>
 
-          <h2>6. Beschwerderecht</h2>
+          <h2>7. Beschwerderecht</h2>
           <p>
             Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personen­bezogenen Daten durch mich zu beschweren — etwa beim Landesbeauftragten für den Datenschutz und die Informations­freiheit Baden-Württemberg.
           </p>
 
-          <h2>7. Stand</h2>
+          <h2>8. Stand</h2>
           <p>
             Stand dieser Datenschutzerklärung: {lastUpdated}.
           </p>
@@ -126,7 +134,15 @@ const lastUpdated = '2026-05-03';
             This website contains links to external services, in particular to LinkedIn. By clicking such a link you leave this site. I have no influence over the data processing carried out by the respective providers. Please consult their privacy policies for information about their data processing.
           </p>
 
-          <h2>5. Your rights</h2>
+          <h2>5. PDF Handler</h2>
+          <p>
+            The PDF Handler processes your PDF files only locally in your browser. Files, pages and signatures are not sent to the server or to third parties; the page is technically restricted (Content Security Policy) so that it cannot connect to other servers.
+          </p>
+          <p>
+            Signatures are stored only if you choose a folder on your device yourself. They are then kept as PNG files in that folder. The website stores neither the signatures nor the folder access in the browser (no local storage, no IndexedDB, no cookies); once you close or reload the page, both are cleared from memory.
+          </p>
+
+          <h2>6. Your rights</h2>
           <p>
             You have the right at any time to:
           </p>
@@ -142,12 +158,12 @@ const lastUpdated = '2026-05-03';
             To exercise your rights, please contact me at the address above.
           </p>
 
-          <h2>6. Right to lodge a complaint</h2>
+          <h2>7. Right to lodge a complaint</h2>
           <p>
             You have the right to lodge a complaint with a data protection supervisory authority about my processing of your personal data — for example with the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg.
           </p>
 
-          <h2>7. Last updated</h2>
+          <h2>8. Last updated</h2>
           <p>
             This privacy policy was last updated on {lastUpdated}.
           </p>

@@ -47,6 +47,9 @@ const hasHeroImage = imageExists(heroImagePath);
     <div class="hero-text-inner hero-text-bottom">
       <p class="hero-subtitle">{t('hero.subtitle')}</p>
       <div class="hero-ctas">
+        <a href={localizedPath(lang, '/lab-tools/')} class="btn-solid-light">
+          {t('hero.cta.tools')}
+        </a>
         <a href={localizedPath(lang, '/pseudomonas-park/')} class="btn-ghost-light">
           {t('hero.cta.park')}
         </a>
@@ -253,6 +256,21 @@ const hasHeroImage = imageExists(heroImagePath);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     background: rgba(255, 255, 255, 0.06);
+  }
+  .btn-solid-light {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.85rem 1.5rem;
+    border-radius: 9999px;
+    background: var(--color-concrete-50);
+    color: var(--color-concrete-900);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 200ms ease, transform 200ms ease;
+  }
+  .btn-solid-light:hover {
+    background: var(--color-park-yellow);
+    transform: translateY(-1px);
   }
   .btn-ghost-light:hover {
     background: rgba(255, 255, 255, 0.16);
